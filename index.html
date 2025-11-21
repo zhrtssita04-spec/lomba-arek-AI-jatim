@@ -1,0 +1,174 @@
+<!-- BAGIAN LOG BOOK DITAMBAHKAN DI BAWAH SCRIPT -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konflik & Solusi di Sekolah</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            text-shadow: 1px 1px 3px #aaa;
+        }
+        input, select, button {
+            padding: 10px 15px;
+            font-size: 16px;
+            margin: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+        button {
+            background-color: #4facfe;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #00f2fe;
+        }
+        #solusi, #logbook {
+            margin-top: 30px;
+            text-align: left;
+            display: inline-block;
+            padding: 20px;
+            border-radius: 12px;
+            min-width: 320px;
+            background-color: rgba(255,255,255,0.8);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        li {
+            margin-bottom: 12px;
+            padding: 10px;
+            border-radius: 8px;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+            color: white;
+            font-weight: bold;
+        }
+        li.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .warna1 { background-color: #ff6b6b; }
+        .warna2 { background-color: #ffa502; }
+        .warna3 { background-color: #1e90ff; }
+        .warna4 { background-color: #2ed573; }
+    </style>
+</head>
+<body>
+
+    <h1>Konflik & Solusi di Sekolah</h1>
+
+    <!-- Input Nama & Tanggal -->
+    <input type="text" id="nama" placeholder="Masukkan Nama">
+    <input type="date" id="tanggal">
+
+    <p>Pilih konflik yang ingin kamu pelajari solusinya:</p>
+    
+    <select id="konflikSelect">
+        <option value="">-- Pilih Konflik --</option>
+        <option value="teman">Perselisihan antar teman karena berebut tugas kelompok</option>
+        <option value="guru">Perbedaan pendapat dengan guru saat belajar</option>
+        <option value="stres">Merasa stres karena tekanan teman sebaya</option>
+        <option value="kompetisi">Persaingan akademik yang menimbulkan iri hati</option>
+    </select>
+
+    <button onclick="tampilkanSolusi()">Lihat Solusi</button>
+
+    <div id="solusi"></div>
+    <div id="logbook"></div>
+
+    <script>
+        const solusiData = {
+            teman: [
+                "Komunikasikan perasaanmu dengan teman",
+                "Bagi tugas secara adil sesuai kemampuan masing-masing",
+                "Fokus pada tujuan kelompok, bukan perselisihan"
+            ],
+            guru: [
+                "Sampaikan pendapatmu dengan sopan",
+                "Dengarkan penjelasan guru",
+                "Cari kesepakatan atau kompromi"
+            ],
+            stres: [
+                "Bicarakan dengan teman atau konselor",
+                "Tetapkan batasan dirimu sendiri",
+                "Fokus pada hal positif dan hobi yang menyenangkan"
+            ],
+            kompetisi: [
+                "Fokus pada perkembangan diri sendiri",
+                "Belajar bersama teman untuk saling mendukung",
+                "Jangan bandingkan dirimu dengan orang lain"
+            ]
+        };
+
+        const warnaList = ["warna1", "warna2", "warna3", "warna4"];
+
+        function tampilkanSolusi() {
+            const nama = document.getElementById("nama").value;
+            const tanggal = document.getElementById("tanggal").value;
+            const select = document.getElementById("konflikSelect");
+            const value = select.value;
+            const divSolusi = document.getElementById("solusi");
+            const divLog = document.getElementById("logbook");
+
+            divSolusi.innerHTML = "";
+            divLog.innerHTML = "";
+
+            if (nama === "" || tanggal === "") {
+                divSolusi.innerHTML = "<p><strong>Isi nama dan tanggal terlebih dahulu!</strong></p>";
+                return;
+            }
+
+            if (value === "") {
+                divSolusi.innerHTML = "<p>Silakan pilih konflik terlebih dahulu!</p>";
+                return;
+            }
+
+            const solusiList = solusiData[value];
+
+            divSolusi.innerHTML = `<h3>Nama: ${nama}</h3>
+                                   <h4>Tanggal: ${tanggal}</h4>
+                                   <h3>Solusi yang bisa dilakukan:</h3>`;
+
+            let ul = document.createElement("ul");
+
+            solusiList.forEach((item, index) => {
+                let li = document.createElement("li");
+                li.textContent = item;
+                li.classList.add(warnaList[index % warnaList.length]);
+                ul.appendChild(li);
+
+                setTimeout(() => {
+                    li.classList.add("show");
+                }, index * 500);
+            });
+
+            divSolusi.appendChild(ul);
+
+            // BAGIAN LOG BOOK
+            divLog.innerHTML = `
+                <h3>📘 Catatan harian</h3>
+                <p><strong>Nama:</strong> ${nama}</p>
+                <p><strong>Tanggal:</strong> ${tanggal}</p>
+                <p><strong>Konflik dipilih:</strong> ${select.options[select.selectedIndex].text}</p>
+            
+                
+                
+                <ul>
+                    <li>Mempelajari jenis konflik di sekolah.</li>
+                    <li>Menganalisis solusi yang paling tepat.</li>
+                    <li>Memahami cara menyelesaikan masalah secara positif.</li>
+                </ul>
+            `;
+        }
+    </script>
+
+</body>
+</html>
